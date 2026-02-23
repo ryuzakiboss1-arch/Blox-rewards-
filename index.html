@@ -1,0 +1,652 @@
+<!<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twistone Streaming</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#141414;
+    color:white;
+}
+
+header{
+    background:black;
+    padding:15px;
+    font-size:22px;
+    font-weight:bold;
+    color:red;
+}
+
+.category{
+    margin:20px;
+}
+
+.movies{
+    display:flex;
+    overflow-x:auto;
+    gap:10px;
+}
+
+.card{
+    min-width:150px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.card img{
+    width:150px;
+    border-radius:5px;
+}
+
+.card:hover{
+    transform:scale(1.1);
+}
+
+#player{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:black;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+iframe{
+    width:80%;
+    height:450px;
+    border-radius:10px;
+}
+
+.close{
+    position:absolute;
+    top:20px;
+    right:20px;
+    font-size:25px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>🔥 Twistone Netflix 🔥</header>
+
+<div id="content"></div>
+
+<div id="player">
+    <span class="close" onclick="closePlayer()">✖</span>
+    <iframe id="videoPlayer" frameborder="0" allowfullscreen></iframe>
+</div>
+
+<script>
+
+// ===== BASE DE DONNÉES =====
+const movies = [
+    {
+        title: "Musique",
+        category: "Musique",
+        thumbnail: "https://img.youtube.com/vi/dQw4w9WgXcQ/0.jpg",
+        video: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    },
+    {
+        title: "Gaming",
+        category: "Gaming",
+        thumbnail: "https://img.youtube.com/vi/9bZkp7q19f0/0.jpg",
+        video: "https://www.youtube.com/embed/9bZkp7q19f0"
+    },
+    {
+        title: "Animation",
+        category: "Animation",
+        thumbnail: "https://img.youtube.com/vi/l482T0yNkeo/0.jpg",
+        video: "https://www.youtube.com/embed/l482T0yNkeo"
+    }
+];
+
+// ===== GÉNÉRER CATÉGORIES =====
+const categories = [...new Set(movies.map(movie => movie.category))];
+const content = document.getElementById("content");
+
+categories.forEach(cat => {
+
+    const section = document.createElement("div");
+    section.className = "category";
+    section.innerHTML = `<h2>${cat}</h2><div class="movies"></div>`;
+
+    const moviesContainer = section.querySelector(".movies");
+
+    movies
+        .filter(movie => movie.category === cat)
+        .forEach(movie => {
+
+            const card = document.createElement("div");
+            card.className = "card";
+
+            card.innerHTML = `
+                <img src="${movie.thumbnail}">
+                <p>${movie.title}</p>
+            `;
+
+            card.onclick = () => openPlayer(movie.video);
+
+            moviesContainer.appendChild(card);
+        });
+
+    content.appendChild(section);
+});
+
+// ===== OUVRIR LECTEUR =====
+function openPlayer(videoSrc){
+    document.getElementById("player").style.display="flex";
+    document.getElementById("videoPlayer").src = videoSrc + "?autoplay=1";
+}
+
+// ===== FERMER LECTEUR =====
+function closePlayer(){
+    document.getElementById("videoPlayer").src="";
+    document.getElementById("player").style.display="none";
+}
+
+</script>
+
+</body>
+</html><<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twistone Streaming</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#141414;
+    color:white;
+}
+
+header{
+    background:black;
+    padding:15px;
+    font-size:22px;
+    font-weight:bold;
+    color:red;
+}
+
+.category{
+    margin:20px;
+}
+
+.movies{
+    display:flex;
+    overflow-x:auto;
+    gap:10px;
+}
+
+.card{
+    min-width:150px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.card img{
+    width:150px;
+    border-radius:5px;
+}
+
+.card:hover{
+    transform:scale(1.1);
+}
+
+#player{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:black;
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+video{
+    width:80%;
+}
+
+.close{
+    position:absolute;
+    top:20px;
+    right:20px;
+    font-size:25px;
+    cursor:pointer;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<header>🔥 Twistone Netflix 🔥</header>
+
+<div id="content"></div>
+
+<div id="player">
+    <span class="close" onclick="closePlayer()">✖</span>
+    <video id="videoPlayer" controls></video>
+</div>
+
+<script>
+// Base de données
+const movies = [
+    {
+        title: "Action Movie",
+        category: "Action",
+        thumbnail: "https://via.placeholder.com/150x220",
+        video: "video1.mp4"
+    },
+    {
+        title: "Comedy Movie",
+        category: "Comédie",
+        thumbnail: "https://via.placeholder.com/150x220",
+        video: "video2.mp4"
+    },
+    {
+        title: "Another Action",
+        category: "Action",
+        thumbnail: "https://via.placeholder.com/150x220",
+        video: "video1.mp4"
+    }
+];
+
+// Générer catégories
+const categories = [...new Set(movies.map(movie => movie.category))];
+
+const content = document.getElementById("content");
+
+categories.forEach(cat => {
+    const section = document.createElement("div");
+    section.className = "category";
+    section.innerHTML = `<h2>${cat}</h2><div class="movies"></div>`;
+    
+    const moviesContainer = section.querySelector(".movies");
+
+    movies
+        .filter(movie => movie.category === cat)
+        .forEach(movie => {
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `
+                <img src="${movie.thumbnail}">
+                <p>${movie.title}</p>
+            `;
+            card.onclick = () => openPlayer(movie.video);
+            moviesContainer.appendChild(card);
+        });
+
+    content.appendChild(section);
+});
+
+function openPlayer(videoSrc){
+    document.getElementById("player").style.display="flex";
+    const player = document.getElementById("videoPlayer");
+    player.src = videoSrc;
+    player.play();
+}
+
+function closePlayer(){
+    const player = document.getElementById("videoPlayer");
+    player.pause();
+    player.src="";
+    document.getElementById("player").style.display="none";
+}
+</script>
+
+</body>
+</html>!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twistone Streaming</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#111;
+    color:white;
+}
+
+header{
+    background:red;
+    padding:15px;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.container{
+    padding:20px;
+}
+
+.video-card{
+    background:#222;
+    padding:10px;
+    margin-bottom:20px;
+    border-radius:10px;
+}
+
+video{
+    width:100%;
+    border-radius:10px;
+}
+button{
+    background:red;
+    color:white;
+    border:none;
+    padding:10px;
+    border-radius:5px;
+    cursor:pointer;
+}
+button:hover{
+    background:darkred;
+}
+</style>
+</head>
+
+<body>
+
+<header>🔥 Twistone Streaming 🔥</header>
+
+<div class="container">
+
+<div class="video-card">
+<h3>Ma Vidéo 1</h3>
+<video controls>
+<source src="video1.mp4" type="video/mp4">
+Ton navigateur ne supporte pas la vidéo.
+</video>
+</div>
+
+<div class="video-card">
+<h3>Ma Vidéo 2</h3>
+<video controls>
+<source src="video2.mp4" type="video/mp4">
+Ton navigateur ne supporte pas la vidéo.
+</video>
+</div>
+
+</div>
+
+</body>
+</html><!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Tirage Twistone</title>
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #111;
+    color: white;
+}
+
+.container {
+    margin-top: 40px;
+}
+
+textarea {
+    width: 80%;
+    height: 100px;
+}
+
+button {
+    padding: 10px 20px;
+    margin-top: 15px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+#roulette {
+    margin-top: 30px;
+    height: 200px;
+    overflow: hidden;
+    border: 2px solid white;
+    position: relative;
+}
+
+.name {
+    padding: 10px;
+}
+
+.highlight {
+    background: lime;
+    color: black;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🎉 Tirage au Sort 🎉</h1>
+
+    <p>Entre les noms (1 par ligne)</p>
+    <textarea id="names"></textarea>
+    <br>
+    <button onclick="startDraw()">Lancer le tirage</button>
+
+    <div id="roulette"></div>
+</div>
+
+<script>
+function startDraw() {
+    const namesText = document.getElementById("names").value;
+    const names = namesText.split("\n").filter(name => name.trim()DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>꧁༒Kairox༒꧂ Giveaway</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+<style>
+body {
+    font-family:'Orbitron',sans-serif;
+    background: radial-gradient(circle at top,#1a1a2e,#0f0f0f);
+    color:white;
+    text-align:center;
+    margin:0;
+}
+h1 {
+    margin-top:30px;
+    color:#00f7ff;
+    text-shadow:0 0 15px #00f7ff;
+}
+.container {
+    width:90%;
+    max-width:400px;
+    margin:20px auto;
+    background: rgba(255,255,255,0.05);
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(0,255,255,0.3);
+}
+input {
+    padding:10px;
+    width:80%;
+    border-radius:8px;
+    border:none;
+    margin-bottom:10px;
+    text-align:center;
+}
+button {
+    padding:10px 20px;
+    border-radius:8px;
+    border:none;
+    margin:5px;
+    cursor:pointer;
+    background: linear-gradient(45deg,#ff00cc,#3333ff);
+    color:white;
+}
+button:hover { transform:scale(1.1);}
+#participants {
+    margin-top:15px;
+    padding:10px;
+    background: rgba(0,0,0,0.2);
+    border-radius:10px;
+    max-height:200px;
+    overflow-y:auto;
+    text-align:left;
+}
+.participant {
+    padding:5px 10px;
+    border-radius:5px;
+}
+.highlight {
+    background: #00ff88;
+    color: black;
+    font-weight:bold;
+}
+#winner {
+    margin-top:20px;
+    font-size:22px;
+    color:#00ff88;
+    text-shadow:0 0 20px #00ff88;
+}
+#timer {
+    color:#ffcc00;
+    margin-bottom:10px;
+    font-size:16px;
+}
+</style>
+</head>
+<body>
+
+<h1>🔥 ꧁༒Kairox༒꧂ Giveaway 🔥</h1>
+
+<div class="container">
+
+<p>⏳ Temps restant : <span id="timer"></span></p>
+
+<input type="text" id="pseudo" placeholder="Entre ton pseudo">
+<br>
+<button onclick="addParticipant()">🎮 Participer</button>
+
+<hr style="opacity:0.3;margin:20px 0;">
+
+<input type="password" id="adminPass" placeholder="Mot de passe admin">
+<br>
+<button onclick="startDraw()">🎬 Tirage (Admin)</button>
+
+<div id="participants">Aucun participant pour le moment.</div>
+<div id="winner"></div>
+
+</div>
+
+<script>
+let participants = JSON.parse(localStorage.getItem("participants")) || [];
+
+function saveParticipants(){ localStorage.setItem("participants", JSON.stringify(participants)); }
+
+function updateParticipants(){
+    let div = document.getElementById("participants");
+    if(participants.length===0){
+        div.innerHTML="Aucun participant pour le moment.";
+    } else {
+        div.innerHTML="";
+        participants.forEach((p,index)=>{
+            let pDiv = document.createElement("div");
+            pDiv.textContent = p;
+            pDiv.className="participant";
+            pDiv.id="participant-"+index;
+            div.appendChild(pDiv);
+        });
+    }
+}
+
+// Ajouter un participant
+function addParticipant(){
+    let pseudo=document.getElementById("pseudo").value.trim();
+    if(!pseudo) return alert("Entre un pseudo !");
+    if(participants.includes(pseudo)) return alert("Pseudo déjà inscrit !");
+    participants.push(pseudo);
+    saveParticipants();
+    updateParticipants();
+    document.getElementById("pseudo").value="";
+}
+
+const ADMIN_PASSWORD="TWISTONE123"; // 🔥 change ton mot de passe
+
+function startDraw(){
+    let pass=document.getElementById("adminPass").value;
+    if(pass!==ADMIN_PASSWORD) return alert("Mot de passe incorrect !");
+    if(participants.length===0) return alert("Aucun participant !");
+
+    let winnerDiv=document.getElementById("winner");
+    winnerDiv.textContent=""; // reset
+    let index=0;
+    let cycles=0;
+    let totalCycles = 20 + Math.floor(Math.random()*20); // nombre de passages
+    let interval = setInterval(()=>{
+        // Enlever ancien highlight
+        participants.forEach((_,i)=>{
+            let elem=document.getElementById("participant-"+i);
+            if(elem) elem.classList.remove("highlight");
+        });
+        // Highlight courant
+        let elem=document.getElementById("participant-"+index);
+        if(elem) elem.classList.add("highlight");
+
+        index=(index+1)%participants.length;
+        cycles++;
+        if(cycles>totalCycles){
+            clearInterval(interval);
+            let winnerIndex=(index-1+participants.length)%participants.length;
+            winnerDiv.textContent="🏆 GAGNANT : "+participants[winnerIndex]+" 🎉";
+        }
+    },100); // vitesse de la barre
+}
+
+// --- TIMER 24h ---
+let endTime=localStorage.getItem("endTime");
+if(!endTime){ endTime=new Date().getTime()+24*60*60*1000; localStorage.setItem("endTime",endTime); }
+
+setInterval(()=>{
+    let now=new Date().getTime();
+    let distance=endTime-now;
+    if(distance<0){ document.getElementById("timer").textContent="Terminé"; }
+    else{
+        let h=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+        let m=Math.floor((distance%(1000*60*60))/(1000*60));
+        let s=Math.floor((distance%(1000*60))/1000);
+        document.getElementById("timer").textContent=h+"h "+m+"m "+s+"s";
+    }
+},1000);
+
+// Affichage initial
+updateParticipants();
+</script>
+
+</body>
+</html><!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <link rel="stylesheet" href="styles/style.css"/>
+  <title>Hello, World!</title>
+</head>
+<body>
+  <h1>
+    Hello, World!
+  </h1>
+</body>
+</html>
